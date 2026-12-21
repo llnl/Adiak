@@ -20,6 +20,16 @@
 #define UNUSED(x) UNUSED_ ## x
 #endif
 
+static const char* helpstr =
+    "Usage:"
+    "\n adiak [options] [keys]"
+    "\n  Collects and prints the built-in Adiak key/value pairs for the listed keys,"
+    "\n  or all available built-in key/value pairs if no key was provided."
+    "\n\nOptions:"
+    "\n --help     Print this help message and exit."
+    "\n --mpi      Include key/value pairs that require MPI."
+    "\n --version  Print the Adiak version and exit.";
+
 static void print_nameval(const char *name, adiak_value_t *value, adiak_datatype_t *t, adiak_record_info_t *UNUSED(info), void *UNUSED(usr))
 {
     static const char* whitespace = "                    ";
@@ -40,6 +50,10 @@ int main(int argc, char* argv[])
     for ( ; argp < argc; ++argp) {
         if (strncmp(argv[argp], "--", 2) != 0)
             break;
+        if (strcmp(argv[argp], "--help") == 0) {
+            puts(helpstr);
+            return EXIT_SUCCESS;
+        }
         if (strcmp(argv[argp], "--version") == 0) {
             printf("%d.%d.%d\n", ADIAK_VERSION, ADIAK_MINOR_VERSION, ADIAK_POINT_VERSION);
             return EXIT_SUCCESS;
